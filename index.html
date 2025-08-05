@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login / Signup</title>
+  <style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-image: url('image.png');
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Katrina_Kaif_promoting_Bharat.jpg/800px-Katrina_Kaif_promoting_Bharat.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  h2 {
+    margin-bottom: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+  }
+
+  form {
+    display: none;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    min-width: 300px;
+  }
+
+  form.active {
+    display: flex;
+  }
+
+  label {
+    margin-top: 10px;
+  }
+
+  input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  .toggle {
+    margin-top: 15px;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+  }
+
+  .toggle a {
+    color: #ffeb3b;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
+
+</head>
+<body>
+  <h2 id="form-title">Login</h2>
+
+  <!-- Login Form -->
+  <form id="login-form" class="active" action="welcome.html" method="get">
+    <label for="login-email">Email:</label>
+    <input type="email" id="login-email" name="email" required>
+
+    <label for="login-password">Password:</label>
+    <input type="password" id="login-password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
+
+  <!-- Signup Form -->
+  <form id="signup-form" action="welcome.html" method="post">
+    <label for="signup-name">Full Name:</label>
+    <input type="text" id="signup-name" name="name" required>
+
+    <label for="signup-email">Email:</label>
+    <input type="email" id="signup-email" name="email" required>
+
+    <label for="signup-password">Password:</label>
+    <input type="password" id="signup-password" name="password" required>
+
+    <label for="signup-confirm">Confirm Password:</label>
+    <input type="password" id="signup-confirm" name="confirm" required>
+
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <div class="toggle">
+    <span id="toggle-message">Don't have an account?</span>
+    <a id="toggle-link" onclick="toggleForms()">Sign up here</a>
+  </div>
+
+  <script>
+    function toggleForms() {
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const formTitle = document.getElementById('form-title');
+      const toggleMsg = document.getElementById('toggle-message');
+      const toggleLink = document.getElementById('toggle-link');
+
+      if (loginForm.classList.contains('active')) {
+        loginForm.classList.remove('active');
+        signupForm.classList.add('active');
+        formTitle.textContent = 'Sign Up';
+        toggleMsg.textContent = 'Already have an account?';
+        toggleLink.textContent = 'Login here';
+      } else {
+        signupForm.classList.remove('active');
+        loginForm.classList.add('active');
+        formTitle.textContent = 'Login';
+        toggleMsg.textContent = "Don't have an account?";
+        toggleLink.textContent = 'Sign up here';
+      }
+    }
+  </script>
+</body>
+</html>
